@@ -28,7 +28,7 @@ public class IdempotencyResponseAdvice implements ResponseBodyAdvice<Object> {
 
     @Override
     public boolean supports(MethodParameter returnType, Class<? extends HttpMessageConverter<?>> converterType) {
-        return returnType.hasMethodAnnotation(Idempotent.class);
+        return true;
     }
 
     @Override
@@ -43,15 +43,18 @@ public class IdempotencyResponseAdvice implements ResponseBodyAdvice<Object> {
         HttpServletRequest servletRequest = ((ServletServerHttpRequest) request).getServletRequest();
         HttpServletResponse servletResponse = ((ServletServerHttpResponse) response).getServletResponse();
 
+        if (!Boolean.TRUE.equals(servletRequest.getAttribute("idempotencyLockAcquired"))) {
+            return body;
+        }
+
         String idempotencyKey = servletRequest.getHeader("Idempotency-Key");
-        String idempotencyCacheKey = idempotencyService.buildKey(servletRequest, idempotencyKey);
 
         HttpStatusCode statusCode = HttpStatusCode.valueOf(servletResponse.getStatus());
 
         if (statusCode.is2xxSuccessful()) {
-            idempotencyService.markAsCompleted(idempotencyCacheKey, statusCode, objectMapper.writeValueAsString(body));
+            idempotencyService.markAsCompleted(idempotencyKey, statusCode, objectMapper.writeValueAsString(body));
         } else {
-            idempotencyService.markAsFailed(idempotencyCacheKey);
+            idempotencyService.markAsFailed(idempotencyKey);
         }
 
         return body;

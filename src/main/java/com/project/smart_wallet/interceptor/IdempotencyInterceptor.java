@@ -2,6 +2,7 @@ package com.project.smart_wallet.interceptor;
 
 import com.project.smart_wallet.annotation.Idempotent;
 import com.project.smart_wallet.cache.dto.IdempotencyCacheEntry;
+import com.project.smart_wallet.domain.IdempotencyRecord;
 import com.project.smart_wallet.domain.IdempotencyStatus;
 import com.project.smart_wallet.exception.ConflictException;
 import com.project.smart_wallet.exception.PreconditionFailedException;
@@ -39,33 +40,33 @@ public class IdempotencyInterceptor implements HandlerInterceptor {
                 throw new PreconditionFailedException("Idempotency-Key não informado.");
             }
 
-            String idempotencyCacheKey = idempotencyService.buildKey(request, idempotencyKey);
-
             byte[] body = request.getInputStream().readAllBytes();
             String payloadHash = idempotencyService.generatePayloadHash(body);
 
-            boolean transactionProcessed = idempotencyService.markAsProcessing(idempotencyCacheKey, payloadHash);
+            int acquiredLock = idempotencyService.markAsProcessing(idempotencyKey, payloadHash);
 
-            if (transactionProcessed) {
+            if (acquiredLock == 1) {
+                request.setAttribute("idempotencyLockAcquired", true);
                 return true;
             }
 
-            IdempotencyCacheEntry idempotencyCache = idempotencyService.getIdempotencyCache(idempotencyCacheKey);
+            IdempotencyRecord idempotencyRecord = idempotencyService.getIdempotencyRecord(idempotencyKey);
 
-            if (!idempotencyCache.getPayloadHash().equals(payloadHash)) {
+            if (!idempotencyRecord.getPayloadHash().equals(payloadHash)) {
                 throw new ConflictException("Idempotency-Key já utilizada para outra requisição.");
             }
 
-            if (idempotencyCache.getIdempotencyStatus() == IdempotencyStatus.PROCESSING) {
-                throw new ConflictException("Já existe uma requisição em processamento para essa Idempotency-Key.");
+            if (idempotencyRecord.getIdempotencyStatus() == IdempotencyStatus.PROCESSING) {
+                throw new ConflictException("Já existe uma requisição em processamento.");
             }
 
-            String idempotencyResponse = idempotencyCache.getResponse();
-            response.setStatus(idempotencyCache.getStatusCode());
+            String idempotencyResponse = idempotencyRecord.getResponseBody();
+
+            response.setStatus(idempotencyRecord.getResponseStatusCode());
 
             if (idempotencyResponse != null) {
                 response.setContentType(MediaType.APPLICATION_JSON_VALUE);
-                response.getWriter().write(idempotencyCache.getResponse());
+                response.getWriter().write(idempotencyResponse);
             }
 
             return false;
@@ -86,9 +87,8 @@ public class IdempotencyInterceptor implements HandlerInterceptor {
 
             if (method.isAnnotationPresent(Idempotent.class) && ex != null) {
                 String idempotencyKey = request.getHeader("Idempotency-Key");
-                String idempotencyCacheKey = idempotencyService.buildKey(request, idempotencyKey);
 
-                idempotencyService.markAsFailed(idempotencyCacheKey);
+                idempotencyService.markAsFailed(idempotencyKey);
             }
         }
     }

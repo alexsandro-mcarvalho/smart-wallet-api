@@ -22,7 +22,7 @@ public class TokenService {
         Instant expiresAt = generateExpirationTime();
         String token = JWT.create()
                 .withIssuer("smart-wallet")
-                .withSubject(user.getId())
+                .withSubject(user.getId().toString())
                 .withIssuedAt(Instant.now())
                 .withExpiresAt(expiresAt)
                 .sign(algorithm);

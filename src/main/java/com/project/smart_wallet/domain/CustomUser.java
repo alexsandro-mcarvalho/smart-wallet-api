@@ -12,7 +12,7 @@ public class CustomUser implements UserDetails {
 
     private final User user;
 
-    public String getId() { return user.getId().toString(); }
+    public Long getId() { return user.getId(); }
 
     public String getName() { return user.getUsername(); }
 
