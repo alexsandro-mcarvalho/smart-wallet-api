@@ -41,8 +41,8 @@ public class AssetService {
         return toResponse(asset);
     }
 
-    public PaginatedResponse<AssetSummaryResponse> listTransactions(Pageable pageable) {
-        Page<AssetSummaryResponse> paginatedAssets = assetRepository.findAll(pageable)
+    public PaginatedResponse<AssetSummaryResponse> listTransactions(Pageable pageable, String query) {
+        Page<AssetSummaryResponse> paginatedAssets = assetRepository.searchByNameOrSymbol(pageable, query)
                 .map(AssetSummaryMapper::toResponse);
 
         return toResponse(paginatedAssets);

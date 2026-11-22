@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -39,8 +40,9 @@ public class TransactionController implements TransactionControlerOpenApi {
     @GetMapping
     public PaginatedResponse<TransactionResponse> listTransactions(
             @PageableDefault(size = 3, sort = {"transactionAt"}, direction = Sort.Direction.DESC)
-            Pageable pageable
+            Pageable pageable,
+            @RequestParam(required = false) String query
     ) {
-        return transactionService.listTransactions(pageable);
+        return transactionService.listTransactions(pageable, query);
     }
 }

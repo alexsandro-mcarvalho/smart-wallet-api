@@ -61,10 +61,13 @@ public class TransactionService {
                 .orElseGet(() -> new Holding(transaction));
     }
 
-    public PaginatedResponse<TransactionResponse> listTransactions(Pageable pageable) {
+    public PaginatedResponse<TransactionResponse> listTransactions(Pageable pageable, String query) {
         User user = userService.getAuthenticatedUser();
-        Page<TransactionResponse> paginatedTransactions = transactionRepository.findAllByUser(user, pageable)
-                .map(TransactionMapper::toResponse);
+        Page<TransactionResponse> paginatedTransactions = transactionRepository.searchByUserAndAsset(
+                user,
+                pageable,
+                query
+        ).map(TransactionMapper::toResponse);
 
         return toResponse(paginatedTransactions);
     }

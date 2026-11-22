@@ -70,5 +70,18 @@ public interface TransactionRepository extends JpaRepository<Transaction, Long> 
     BigDecimal getTotalSpending(@Param("userId") long userId);
 
     @EntityGraph(attributePaths = {"asset"})
-    Page<Transaction> findAllByUser(User user, Pageable pageable);
+    @Query("""
+            SELECT t
+            FROM Transaction t
+            WHERE t.user = :user
+            AND (
+                :query IS NULL
+                OR LOWER(t.asset.name) LIKE CONCAT('%', LOWER(TRIM(:query)), '%')
+                OR LOWER(t.asset.symbol) LIKE CONCAT('%', LOWER(TRIM(:query)), '%')
+            )
+    """)
+    Page<Transaction> searchByUserAndAsset(
+            @Param("user") User user, Pageable pageable,
+            @Param("query") String query
+    );
 }

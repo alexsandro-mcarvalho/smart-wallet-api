@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -39,9 +40,10 @@ public class AssetController implements AssetControlerOpenApi {
     @GetMapping
     public PaginatedResponse<AssetSummaryResponse> listAssets(
             @PageableDefault(sort = {"name"})
-            Pageable pageable
+            Pageable pageable,
+            @RequestParam(required = false) String query
     ) {
-        return assetService.listTransactions(pageable);
+        return assetService.listTransactions(pageable, query);
     }
 
 }

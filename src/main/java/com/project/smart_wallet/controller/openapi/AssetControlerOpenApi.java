@@ -22,5 +22,5 @@ public interface AssetControlerOpenApi {
             summary = "List assets",
             description = "<p>Returns registered assets with pagination and sorting.</p>"
     )
-    PaginatedResponse<AssetSummaryResponse> listAssets(@ParameterObject Pageable pageable);
+    PaginatedResponse<AssetSummaryResponse> listAssets(@ParameterObject Pageable pageable, String query);
 }

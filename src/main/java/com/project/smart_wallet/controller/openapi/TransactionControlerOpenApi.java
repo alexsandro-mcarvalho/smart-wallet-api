@@ -22,5 +22,5 @@ public interface TransactionControlerOpenApi {
             summary = "List transactions",
             description = "<p>Returns the authenticated user's transactions with pagination and sorting.</p>"
     )
-    PaginatedResponse<TransactionResponse> listTransactions(@ParameterObject Pageable pageable);
+    PaginatedResponse<TransactionResponse> listTransactions(@ParameterObject Pageable pageable, String query);
 }
