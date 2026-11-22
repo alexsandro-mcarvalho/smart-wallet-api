@@ -22,4 +22,10 @@ public interface AuthControlerOpenApi {
             description = "<p>Creates a user account using the provided registration details.</p>"
     )
     RegisterResponse register(RegisterRequest request);
+
+    @Operation(
+            summary = "Logout a user",
+            description = "<p>Logs out the user by clearing the authentication token.</p>"
+    )
+    ResponseEntity<Void> logout();
 }

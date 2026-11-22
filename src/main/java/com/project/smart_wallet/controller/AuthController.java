@@ -54,4 +54,20 @@ public class AuthController implements AuthControlerOpenApi {
     public RegisterResponse register(@RequestBody @Valid RegisterRequest request) {
        return authService.register(request);
     }
+
+    @Override
+    @PostMapping("/logout")
+    public ResponseEntity<Void> logout() {
+        ResponseCookie cookie = ResponseCookie.from("accessToken", "")
+                .httpOnly(true)
+                .secure(true)
+                .path("/")
+                .maxAge(0)
+                .sameSite("Lax")
+                .build();
+
+        return ResponseEntity.noContent()
+                .header(HttpHeaders.SET_COOKIE, cookie.toString())
+                .build();
+    }
 }
