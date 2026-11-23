@@ -2,8 +2,11 @@ package com.project.smart_wallet.controller;
 
 import com.project.smart_wallet.controller.openapi.WalletControlerOpenApi;
 import com.project.smart_wallet.dto.response.BalanceResponse;
+import com.project.smart_wallet.dto.response.HoldingResponse;
+import com.project.smart_wallet.dto.response.PaginatedResponse;
 import com.project.smart_wallet.service.WalletService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Pageable;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -19,5 +22,11 @@ public class WalletController implements WalletControlerOpenApi {
     @GetMapping
     public BalanceResponse getBalance() {
         return walletService.getBalance();
+    }
+
+    @Override
+    @GetMapping("/holdings")
+    public PaginatedResponse<HoldingResponse> getHoldings(Pageable pageable, String query) {
+        return null;
     }
 }
