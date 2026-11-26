@@ -55,7 +55,11 @@ public class AssetPriceService {
         Map<String, AssetPriceCacheEntry> cacheValues =  assetsPrices.entrySet().stream()
                 .collect(Collectors.toMap(
                         entry -> buildKey(entry.getKey(), assetType),
-                        entry -> new AssetPriceCacheEntry(entry.getValue(), updatedAt)
+                        entry -> new AssetPriceCacheEntry(
+                                entry.getKey(),
+                                entry.getValue(),
+                                updatedAt
+                        )
                 ));
 
         assetPriceCache.saveAll(cacheValues);

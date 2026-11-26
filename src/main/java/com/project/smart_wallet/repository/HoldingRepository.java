@@ -38,8 +38,7 @@ public interface HoldingRepository extends JpaRepository<Holding, Long> {
             WHERE h.user = :user
             AND h.quantity > 0
             AND (
-                :query IS NULL
-                OR LOWER(h.asset.name) LIKE CONCAT('%', LOWER(TRIM(:query)), '%')
+                LOWER(h.asset.name) LIKE CONCAT('%', LOWER(TRIM(:query)), '%')
                 OR LOWER(h.asset.symbol) LIKE CONCAT('%', LOWER(TRIM(:query)), '%')
             )
     """)

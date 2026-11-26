@@ -72,6 +72,10 @@ public class Holding {
         return this;
     }
 
+    public BigDecimal calculateProfit(BigDecimal currentPrice) {
+        return currentPrice.subtract(averagePrice).multiply(quantity);
+    }
+
     private void updateAveragePrice(Transaction transaction) {
         if (transaction.getType() == TransactionType.BUY) {
             BigDecimal currentAmount = quantity.multiply(averagePrice);

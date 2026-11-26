@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
 import java.util.Map;
 
 @Component
@@ -22,5 +23,10 @@ public class RedisAssetPriceCache implements AssetPriceCache {
     @Override
     public AssetPriceCacheEntry get(String asset) {
         return redisTemplate.opsForValue().get(asset);
+    }
+
+    @Override
+    public List<AssetPriceCacheEntry> getAll(List<String> assets) {
+        return redisTemplate.opsForValue().multiGet(assets);
     }
 }

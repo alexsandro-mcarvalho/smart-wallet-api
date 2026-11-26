@@ -5,6 +5,7 @@ import com.project.smart_wallet.dto.response.HoldingResponse;
 import com.project.smart_wallet.dto.response.PaginatedResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Pageable;
 
 @Tag(name = "Wallet", description = "Endpoints for managing the wallet")
@@ -16,5 +17,5 @@ public interface WalletControlerOpenApi {
     )
     BalanceResponse getBalance();
 
-    PaginatedResponse<HoldingResponse> getHoldings(Pageable pageable, String query);
+    PaginatedResponse<HoldingResponse> getHoldings(@ParameterObject Pageable pageable, String query);
 }
