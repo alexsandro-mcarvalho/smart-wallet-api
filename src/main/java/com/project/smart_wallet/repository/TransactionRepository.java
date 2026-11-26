@@ -75,8 +75,7 @@ public interface TransactionRepository extends JpaRepository<Transaction, Long> 
             FROM Transaction t
             WHERE t.user = :user
             AND (
-                :query IS NULL
-                OR LOWER(t.asset.name) LIKE CONCAT('%', LOWER(TRIM(:query)), '%')
+                LOWER(t.asset.name) LIKE CONCAT('%', LOWER(TRIM(:query)), '%')
                 OR LOWER(t.asset.symbol) LIKE CONCAT('%', LOWER(TRIM(:query)), '%')
             )
     """)

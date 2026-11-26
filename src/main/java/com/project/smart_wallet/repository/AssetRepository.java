@@ -21,8 +21,7 @@ public interface AssetRepository extends JpaRepository<Asset, Long> {
             SELECT a
             FROM Asset a
             WHERE
-                :query IS NULL
-                OR LOWER(a.name) LIKE CONCAT('%', LOWER(TRIM(:query)), '%')
+                LOWER(a.name) LIKE CONCAT('%', LOWER(TRIM(:query)), '%')
                 OR LOWER(a.symbol) LIKE CONCAT('%', LOWER(TRIM(:query)), '%')
     """)
     Page<Asset> searchByNameOrSymbol(Pageable pageable, String query);
