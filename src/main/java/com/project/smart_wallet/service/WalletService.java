@@ -1,25 +1,23 @@
 package com.project.smart_wallet.service;
 
 import com.project.smart_wallet.cache.AssetPriceCache;
+import com.project.smart_wallet.cache.dto.AssetPriceCacheEntry;
 import com.project.smart_wallet.domain.Asset;
 import com.project.smart_wallet.domain.Holding;
 import com.project.smart_wallet.domain.User;
-import com.project.smart_wallet.dto.AssetPosition;
-import com.project.smart_wallet.cache.dto.AssetPriceCacheEntry;
 import com.project.smart_wallet.dto.response.BalanceResponse;
 import com.project.smart_wallet.dto.response.HoldingResponse;
 import com.project.smart_wallet.dto.response.PaginatedResponse;
 import com.project.smart_wallet.mapper.HoldingMapper;
-import com.project.smart_wallet.repository.TransactionRepository;
-import com.project.smart_wallet.repository.HoldingRepository;
 import com.project.smart_wallet.mapper.PageMapper;
+import com.project.smart_wallet.repository.HoldingRepository;
+import com.project.smart_wallet.utils.MoneyUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -31,10 +29,6 @@ import static com.project.smart_wallet.cache.key.AssetPriceCacheKey.buildKey;
 @Service
 @RequiredArgsConstructor
 public class WalletService {
-
-    private static final int MONEY_SCALE = 2;
-
-    private static final RoundingMode MONEY_ROUNDING = RoundingMode.HALF_EVEN;
 
     private final HoldingRepository holdingRepository;
 
@@ -68,9 +62,9 @@ public class WalletService {
         }
 
         return new BalanceResponse(
-                totalCurrentValue.setScale(MONEY_SCALE, MONEY_ROUNDING),
-                totalInvested.setScale(MONEY_SCALE, MONEY_ROUNDING),
-                totalCurrentValue.subtract(totalInvested).setScale(MONEY_SCALE, MONEY_ROUNDING)
+                MoneyUtils.round(totalCurrentValue),
+                MoneyUtils.round(totalInvested),
+                MoneyUtils.round(totalCurrentValue.subtract(totalInvested))
         );
     }
 

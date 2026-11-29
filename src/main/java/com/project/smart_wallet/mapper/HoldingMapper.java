@@ -1,14 +1,13 @@
 package com.project.smart_wallet.mapper;
 
-import com.project.smart_wallet.domain.Holding;
 import com.project.smart_wallet.cache.dto.AssetPriceCacheEntry;
+import com.project.smart_wallet.domain.Holding;
 import com.project.smart_wallet.dto.response.HoldingResponse;
+import com.project.smart_wallet.utils.MoneyUtils;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
-import java.math.RoundingMode;
-import java.time.Instant;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class HoldingMapper {
@@ -17,9 +16,9 @@ public final class HoldingMapper {
         return new HoldingResponse(
                 AssetSummaryMapper.toResponse(entity.getAsset()),
                 entity.getQuantity(),
-                entity.getAveragePrice().setScale(2, RoundingMode.HALF_EVEN),
-                assetPrice.price().setScale(2, RoundingMode.HALF_EVEN),
-                profit.setScale(2, RoundingMode.HALF_EVEN),
+                MoneyUtils.round(entity.getAveragePrice()),
+                MoneyUtils.round(assetPrice.price()),
+                MoneyUtils.round(profit),
                 assetPrice.updatedAt()
         );
     }
@@ -28,7 +27,7 @@ public final class HoldingMapper {
         return new HoldingResponse(
                 AssetSummaryMapper.toResponse(entity.getAsset()),
                 entity.getQuantity(),
-                entity.getAveragePrice().setScale(2, RoundingMode.HALF_EVEN),
+                MoneyUtils.round(entity.getAveragePrice()),
                 null,
                 null,
                 null
