@@ -18,18 +18,14 @@ public interface HoldingRepository extends JpaRepository<Holding, Long> {
 
     Optional<Holding> findByUserAndAsset(User user, Asset asset);
 
+    @EntityGraph(attributePaths = {"asset"})
     @Query("""
-            SELECT
-                h.asset.name AS assetName,
-                h.asset.symbol AS assetSymbol,
-                h.asset.assetType AS assetType,
-                h.quantity,
-                h.averagePrice
+            SELECT h
             FROM Holding h
             WHERE user.id = :userId
             AND h.quantity > 0
             """)
-    List<AssetPosition> findAllByUserId(@Param("userId") long userId);
+    List<Holding> findAllByUserId(@Param("userId") long userId);
 
     @EntityGraph(attributePaths = {"asset"})
     @Query("""

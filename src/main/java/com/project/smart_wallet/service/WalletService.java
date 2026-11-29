@@ -45,36 +45,32 @@ public class WalletService {
     public BalanceResponse getBalance() {
         User user = userService.getAuthenticatedUser();
 
-        List<AssetPosition> assetsBalance = holdingRepository.findAllByUserId(user.getId());
+        List<Holding> holdings = holdingRepository.findAllByUserId(user.getId());
+        Map<String, AssetPriceCacheEntry> assetPriceCacheEntries = getAssetPriceCacheEntry(holdings);
 
-        BigDecimal totalAmount = BigDecimal.ZERO;
-        BigDecimal totalSpending = BigDecimal.ZERO;
+        BigDecimal totalCurrentValue = BigDecimal.ZERO;
+        BigDecimal totalInvested = BigDecimal.ZERO;
 
-        for (AssetPosition assetPosition : assetsBalance) {
-            String identifier = switch (assetPosition.assetType()) {
-                case CRYPTO_CURRENCY -> assetPosition.assetName();
-                case STOCK -> assetPosition.assetSymbol();
-            };
+        for (Holding holding : holdings) {
 
-            String cacheKey = buildKey(identifier, assetPosition.assetType());
-            AssetPriceCacheEntry assetCachedEntry = assetPriceCache.get(cacheKey);
+            AssetPriceCacheEntry assetPriceCacheEntry = assetPriceCacheEntries.get(getExternalId(holding.getAsset()));
 
-            BigDecimal currentSpending = assetPosition.quantity().multiply(assetPosition.averagePrice());
-            totalSpending = totalSpending.add(currentSpending);
+            BigDecimal invested = holding.getQuantity().multiply(holding.getAveragePrice());
+            totalInvested = totalInvested.add(invested);
 
-            if (assetCachedEntry != null) {
-                BigDecimal currentAmount = assetPosition.quantity().multiply(assetCachedEntry.price());
-                totalAmount = totalAmount.add(currentAmount);
+            if (assetPriceCacheEntry != null) {
+                BigDecimal currentValue = holding.getQuantity().multiply(assetPriceCacheEntry.price());
+                totalCurrentValue = totalCurrentValue.add(currentValue);
             } else {
                 // provisioriamente adiciona com fallback o valor investido no ativo
-                totalAmount = totalAmount.add(currentSpending);
+                totalCurrentValue = totalCurrentValue.add(invested);
             }
         }
 
         return new BalanceResponse(
-                totalAmount.setScale(MONEY_SCALE, MONEY_ROUNDING),
-                totalSpending.setScale(MONEY_SCALE, MONEY_ROUNDING),
-                totalAmount.subtract(totalSpending).setScale(MONEY_SCALE, MONEY_ROUNDING)
+                totalCurrentValue.setScale(MONEY_SCALE, MONEY_ROUNDING),
+                totalInvested.setScale(MONEY_SCALE, MONEY_ROUNDING),
+                totalCurrentValue.subtract(totalInvested).setScale(MONEY_SCALE, MONEY_ROUNDING)
         );
     }
 
