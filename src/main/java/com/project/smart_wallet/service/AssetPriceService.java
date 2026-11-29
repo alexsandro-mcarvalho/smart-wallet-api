@@ -1,12 +1,12 @@
 package com.project.smart_wallet.service;
 
 import com.project.smart_wallet.cache.AssetPriceCache;
+import com.project.smart_wallet.cache.dto.AssetPriceCacheEntry;
 import com.project.smart_wallet.client.AssetPriceProvider;
 import com.project.smart_wallet.client.dto.AssetPriceLookUp;
+import com.project.smart_wallet.client.mapper.AssetPriceLookupMapper;
 import com.project.smart_wallet.domain.Asset;
 import com.project.smart_wallet.domain.AssetType;
-import com.project.smart_wallet.cache.dto.AssetPriceCacheEntry;
-import com.project.smart_wallet.client.mapper.AssetPriceLookupMapper;
 import com.project.smart_wallet.repository.AssetRepository;
 import com.project.smart_wallet.utils.BatchUtils;
 import lombok.RequiredArgsConstructor;
@@ -24,7 +24,8 @@ import java.util.concurrent.StructuredTaskScope;
 import java.util.stream.Collectors;
 
 import static com.project.smart_wallet.cache.key.AssetPriceCacheKey.buildKey;
-import static java.util.concurrent.StructuredTaskScope.*;
+import static java.util.concurrent.StructuredTaskScope.Joiner;
+import static java.util.concurrent.StructuredTaskScope.Subtask;
 import static java.util.concurrent.StructuredTaskScope.Subtask.State.SUCCESS;
 
 @Service

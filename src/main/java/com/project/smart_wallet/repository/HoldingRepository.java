@@ -1,9 +1,8 @@
 package com.project.smart_wallet.repository;
 
 import com.project.smart_wallet.domain.Asset;
-import com.project.smart_wallet.domain.User;
 import com.project.smart_wallet.domain.Holding;
-import com.project.smart_wallet.dto.AssetPosition;
+import com.project.smart_wallet.domain.User;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.EntityGraph;

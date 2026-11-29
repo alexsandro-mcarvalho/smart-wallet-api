@@ -8,14 +8,12 @@ import com.project.smart_wallet.dto.response.LoginResponse;
 import com.project.smart_wallet.dto.response.RegisterResponse;
 import com.project.smart_wallet.dto.response.TokenResponse;
 import com.project.smart_wallet.exception.ConflictException;
-import com.project.smart_wallet.mapper.UserMapper;
 import com.project.smart_wallet.repository.UserRepository;
 import com.project.smart_wallet.service.security.TokenService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 

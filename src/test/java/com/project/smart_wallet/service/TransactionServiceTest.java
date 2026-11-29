@@ -11,22 +11,17 @@ import com.project.smart_wallet.exception.NotFoundException;
 import com.project.smart_wallet.repository.AssetRepository;
 import com.project.smart_wallet.repository.HoldingRepository;
 import com.project.smart_wallet.repository.TransactionRepository;
-import com.project.smart_wallet.testDataBuilder.domain.AssetBuilder;
 import com.project.smart_wallet.testDataBuilder.domain.HoldingBuilder;
-import com.project.smart_wallet.testDataBuilder.domain.UserBuilder;
-import com.project.smart_wallet.testDataBuilder.dto.CreateTransactionRequestBuilder;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
 import java.util.Optional;
-
 
 import static com.project.smart_wallet.testDataBuilder.domain.AssetBuilder.anAsset;
 import static com.project.smart_wallet.testDataBuilder.domain.UserBuilder.aUser;

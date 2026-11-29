@@ -1,11 +1,11 @@
 package com.project.smart_wallet.interceptor;
 
-import com.project.smart_wallet.domain.IdempotencyStatus;
+import com.project.smart_wallet.annotation.Idempotent;
 import com.project.smart_wallet.cache.dto.IdempotencyCacheEntry;
+import com.project.smart_wallet.domain.IdempotencyStatus;
 import com.project.smart_wallet.exception.ConflictException;
 import com.project.smart_wallet.exception.PreconditionFailedException;
 import com.project.smart_wallet.service.IdempotencyService;
-import com.project.smart_wallet.annotation.Idempotent;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
