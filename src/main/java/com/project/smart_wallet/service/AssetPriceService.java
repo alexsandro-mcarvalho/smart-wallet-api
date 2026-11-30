@@ -36,8 +36,6 @@ public class AssetPriceService {
 
     private final AssetRepository assetRepository;
 
-    private final RedisTemplate<String, AssetPriceCacheEntry> redisTemplate;
-
     private final AssetPriceCache assetPriceCache;
 
     private final Clock clock;
