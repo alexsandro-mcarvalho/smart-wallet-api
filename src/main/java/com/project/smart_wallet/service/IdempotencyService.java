@@ -1,14 +1,9 @@
 package com.project.smart_wallet.service;
 
-import com.project.smart_wallet.cache.IdempotencyCache;
-import com.project.smart_wallet.cache.dto.IdempotencyCacheEntry;
-import com.project.smart_wallet.cache.key.IdempotencyCacheKey;
 import com.project.smart_wallet.config.properties.IdempotencyProperties;
 import com.project.smart_wallet.domain.IdempotencyRecord;
 import com.project.smart_wallet.domain.IdempotencyStatus;
-import com.project.smart_wallet.domain.User;
 import com.project.smart_wallet.repository.IdempotencyRecordRepository;
-import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Service;
@@ -25,8 +20,6 @@ public class IdempotencyService {
 
     private final IdempotencyProperties idempotencyProperties;
 
-    private final IdempotencyCache idempotencyCache;
-
     private final IdempotencyRecordRepository idempotencyRecordRepository;
 
     private final UserService userService;
@@ -34,38 +27,40 @@ public class IdempotencyService {
     private final Clock clock;
 
     public int markAsProcessing(String idempotencyKey, String payloadHash) {
-        Long userId = userService.getAuthenticatedUserId();
-
         return idempotencyRecordRepository.saveIfAbsent(
                 idempotencyKey,
                 payloadHash,
                 Instant.now(clock).plus(idempotencyProperties.processingTtl()),
-                userId
+                userService.getAuthenticatedUserId()
         );
     }
 
-    public void markAsCompleted(String redisKey, HttpStatusCode statusCode, String body) {
-        IdempotencyCacheEntry idempotencyCacheEntry = idempotencyCache.get(redisKey);
-        idempotencyCacheEntry.setStatusCode(statusCode.value());
-        idempotencyCacheEntry.setIdempotencyStatus(IdempotencyStatus.COMPLETED);
-        idempotencyCacheEntry.setResponse(body);
+    public void markAsCompleted(String idempotencyKey, HttpStatusCode statusCode, String body) {
+        IdempotencyRecord idempotencyRecord = idempotencyRecordRepository.findByIdempotencyKeyAndUserId(
+                idempotencyKey,
+                userService.getAuthenticatedUserId()
+        ).orElseThrow(() -> new IllegalStateException("Registro de idempotência não encontrado"));
 
-        idempotencyCache.save(redisKey, idempotencyCacheEntry, idempotencyProperties.completedTtl());
+        idempotencyRecord.setResponseStatusCode(statusCode.value());
+        idempotencyRecord.setIdempotencyStatus(IdempotencyStatus.COMPLETED);
+        idempotencyRecord.setResponseBody(body);
+        idempotencyRecord.setExpiresAt(Instant.now(clock).plus(idempotencyProperties.completedTtl()));
+
+        idempotencyRecordRepository.save(idempotencyRecord);
     }
 
     public void markAsFailed(String idempotencyKey) {
-        Long userId = userService.getAuthenticatedUserId();
-
-        idempotencyRecordRepository.deleteByIdempotencyKeyAndUserId(idempotencyKey, userId);
+        idempotencyRecordRepository.deleteByIdempotencyKeyAndUserId(
+                idempotencyKey,
+                userService.getAuthenticatedUserId()
+        );
     }
 
     public IdempotencyRecord getIdempotencyRecord(String idempotencyKey) {
-        Long userId = userService.getAuthenticatedUserId();
-
-        return idempotencyRecordRepository.findByIdempotencyKeyAndUserId(idempotencyKey, userId)
-                .orElseThrow(() -> new IllegalStateException(
-                        "Registro de idempotência não encontrado"
-                ));
+        return idempotencyRecordRepository.findByIdempotencyKeyAndUserId(
+                idempotencyKey,
+                userService.getAuthenticatedUserId()
+        ).orElseThrow(() -> new IllegalStateException("Registro de idempotência não encontrado"));
     }
 
     public String generatePayloadHash(byte[] body) throws NoSuchAlgorithmException {

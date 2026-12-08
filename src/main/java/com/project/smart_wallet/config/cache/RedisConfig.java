@@ -1,7 +1,6 @@
 package com.project.smart_wallet.config.cache;
 
 import com.project.smart_wallet.cache.dto.AssetPriceCacheEntry;
-import com.project.smart_wallet.cache.dto.IdempotencyCacheEntry;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.connection.RedisConnectionFactory;
@@ -18,15 +17,6 @@ public class RedisConfig {
         template.setConnectionFactory(factory);
         template.setKeySerializer(new StringRedisSerializer());
         template.setValueSerializer(new JacksonJsonRedisSerializer<>(AssetPriceCacheEntry.class));
-        return template;
-    }
-
-    @Bean
-    public RedisTemplate<String, IdempotencyCacheEntry> idempotencyTemplate(RedisConnectionFactory factory) {
-        RedisTemplate<String, IdempotencyCacheEntry> template = new RedisTemplate<>();
-        template.setConnectionFactory(factory);
-        template.setKeySerializer(new StringRedisSerializer());
-        template.setValueSerializer(new JacksonJsonRedisSerializer<>(IdempotencyCacheEntry.class));
         return template;
     }
 }

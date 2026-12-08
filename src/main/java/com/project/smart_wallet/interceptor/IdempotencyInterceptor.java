@@ -1,7 +1,6 @@
 package com.project.smart_wallet.interceptor;
 
 import com.project.smart_wallet.annotation.Idempotent;
-import com.project.smart_wallet.cache.dto.IdempotencyCacheEntry;
 import com.project.smart_wallet.domain.IdempotencyRecord;
 import com.project.smart_wallet.domain.IdempotencyStatus;
 import com.project.smart_wallet.exception.ConflictException;
@@ -10,7 +9,6 @@ import com.project.smart_wallet.service.IdempotencyService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
-import org.jspecify.annotations.Nullable;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.MediaType;
 import org.springframework.web.method.HandlerMethod;
@@ -73,23 +71,5 @@ public class IdempotencyInterceptor implements HandlerInterceptor {
         }
 
         return true;
-    }
-
-    @Override
-    public void afterCompletion(
-            HttpServletRequest request,
-            HttpServletResponse response,
-            Object handler,
-            @Nullable Exception ex
-    ) throws Exception {
-        if (handler instanceof HandlerMethod handlerMethod) {
-            Method method = handlerMethod.getMethod();
-
-            if (method.isAnnotationPresent(Idempotent.class) && ex != null) {
-                String idempotencyKey = request.getHeader("Idempotency-Key");
-
-                idempotencyService.markAsFailed(idempotencyKey);
-            }
-        }
     }
 }

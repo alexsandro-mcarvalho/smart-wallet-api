@@ -47,6 +47,7 @@ public class IdempotencyRecord {
     @Getter
     private String responseBody;
 
+    @Setter
     @Getter
     private Instant expiresAt;
 
@@ -55,11 +56,4 @@ public class IdempotencyRecord {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
     private User user;
-
-    public IdempotencyRecord(String idempotencyKey, String payloadHash, User user, Instant expiresAt) {
-        this.idempotencyKey = idempotencyKey;
-        this.payloadHash = payloadHash;
-        this.user = user;
-        this.expiresAt = expiresAt;
-    }
 }

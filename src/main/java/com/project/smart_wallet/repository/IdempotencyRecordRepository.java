@@ -1,7 +1,6 @@
 package com.project.smart_wallet.repository;
 
 import com.project.smart_wallet.domain.IdempotencyRecord;
-import com.project.smart_wallet.domain.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -13,16 +12,14 @@ import java.util.Optional;
 
 public interface IdempotencyRecordRepository extends JpaRepository<IdempotencyRecord, Long> {
 
-//    Optional<IdempotencyRecord> findByIdempotencyKey(String idempotencyKey);
-
     @Modifying
     @Transactional
     @Query(value = """
             INSERT INTO idempotency_records
                 (idempotency_key, payload_hash, expires_at, idempotency_status, user_id)
             VALUES
-                (:idempotencyKey, :payloadHash, :expiresAt, 'PROCESSING')
-            ON CONFLICT (idempotency_key) DO NOTHING
+                (:idempotencyKey, :payloadHash, :expiresAt, 'PROCESSING', :user_id)
+            ON CONFLICT (idempotency_key, user_id) DO NOTHING
             """, nativeQuery = true)
     int saveIfAbsent(@Param("idempotencyKey") String idempotencyKey,
                      @Param("payloadHash") String payloadHash,
