@@ -16,7 +16,6 @@ public final class TransactionMapper {
                 entity.getQuantity(),
                 entity.getPrice(),
                 entity.getUnitPrice(),
-                entity.getTransactionAt()
-        );
+                entity.getTransactionAt());
     }
 }

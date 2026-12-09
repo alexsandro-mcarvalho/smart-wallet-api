@@ -1,5 +1,7 @@
 package com.project.smart_wallet.service;
 
+import static com.project.smart_wallet.cache.key.AssetPriceCacheKey.buildKey;
+
 import com.project.smart_wallet.cache.AssetPriceCache;
 import com.project.smart_wallet.cache.dto.AssetPriceCacheEntry;
 import com.project.smart_wallet.domain.Asset;
@@ -12,19 +14,16 @@ import com.project.smart_wallet.mapper.HoldingMapper;
 import com.project.smart_wallet.mapper.PageMapper;
 import com.project.smart_wallet.repository.HoldingRepository;
 import com.project.smart_wallet.utils.MoneyUtils;
-import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.stereotype.Service;
-
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.Function;
 import java.util.stream.Collectors;
-
-import static com.project.smart_wallet.cache.key.AssetPriceCacheKey.buildKey;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
@@ -64,8 +63,7 @@ public class WalletService {
         return new BalanceResponse(
                 MoneyUtils.round(totalCurrentValue),
                 MoneyUtils.round(totalInvested),
-                MoneyUtils.round(totalCurrentValue.subtract(totalInvested))
-        );
+                MoneyUtils.round(totalCurrentValue.subtract(totalInvested)));
     }
 
     public PaginatedResponse<HoldingResponse> getHoldings(Pageable pageable, String query) {
@@ -84,10 +82,7 @@ public class WalletService {
             }
 
             return HoldingMapper.toResponse(
-                    holding,
-                    assetPriceCacheEntry,
-                    holding.calculateProfit(assetPriceCacheEntry.price())
-            );
+                    holding, assetPriceCacheEntry, holding.calculateProfit(assetPriceCacheEntry.price()));
         });
 
         return PageMapper.toResponse(holdingResponse);
@@ -98,15 +93,13 @@ public class WalletService {
 
         return assetPriceCache.getAll(cacheKeys).stream()
                 .filter(Objects::nonNull)
-                .collect(Collectors.toMap(
-                        AssetPriceCacheEntry::externalId,
-                        Function.identity()
-                ));
+                .collect(Collectors.toMap(AssetPriceCacheEntry::externalId, Function.identity()));
     }
 
     private static List<String> buildCacheKeys(List<Holding> holdings) {
         return holdings.stream()
-                .map(holding -> buildKey(getExternalId(holding.getAsset()), holding.getAsset().getAssetType()))
+                .map(holding -> buildKey(
+                        getExternalId(holding.getAsset()), holding.getAsset().getAssetType()))
                 .toList();
     }
 

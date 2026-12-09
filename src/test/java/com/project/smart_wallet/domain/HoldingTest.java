@@ -1,17 +1,16 @@
 package com.project.smart_wallet.domain;
 
-import com.project.smart_wallet.exception.BusinessException;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-
-import java.math.BigDecimal;
-
 import static com.project.smart_wallet.testDataBuilder.domain.HoldingBuilder.aHolding;
 import static com.project.smart_wallet.testDataBuilder.domain.TransactionBuilder.aBuy;
 import static com.project.smart_wallet.testDataBuilder.domain.TransactionBuilder.aSell;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import com.project.smart_wallet.exception.BusinessException;
+import java.math.BigDecimal;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
 class HoldingTest {
 
@@ -34,13 +33,9 @@ class HoldingTest {
     @DisplayName("Should throw a BusinessException when selling more assets than owned")
     @Test
     void shouldThrowWhenSellingMoreAssetsThanOwned() {
-        Holding holding = aHolding()
-                .withQuantity(new BigDecimal("10"))
-                .build();
+        Holding holding = aHolding().withQuantity(new BigDecimal("10")).build();
 
-        Transaction transaction = aSell()
-                .withQuantity(new BigDecimal("15"))
-                .build();
+        Transaction transaction = aSell().withQuantity(new BigDecimal("15")).build();
 
         assertThrows(BusinessException.class, () -> holding.applyTransaction(transaction));
         assertEquals(new BigDecimal("10"), holding.getQuantity());
@@ -49,13 +44,9 @@ class HoldingTest {
     @DisplayName("Should update holding quantity when selling an asset")
     @Test
     void shouldUpdateHoldingQuantityWhenSellingAsset() {
-        Holding holding = aHolding()
-                .withQuantity(new BigDecimal("15"))
-                .build();
+        Holding holding = aHolding().withQuantity(new BigDecimal("15")).build();
 
-        Transaction transaction = aSell()
-                .withQuantity(new BigDecimal("5"))
-                .build();
+        Transaction transaction = aSell().withQuantity(new BigDecimal("5")).build();
 
         holding.applyTransaction(transaction);
 
@@ -70,8 +61,7 @@ class HoldingTest {
                 .withQuantity(new BigDecimal("10"))
                 .build();
 
-        Transaction transaction = aBuy()
-                .withPrice(new BigDecimal("20000"))
+        Transaction transaction = aBuy().withPrice(new BigDecimal("20000"))
                 .withQuantity(new BigDecimal("10"))
                 .build();
 
@@ -84,13 +74,9 @@ class HoldingTest {
     @DisplayName("Should set averagePrice to zero when selling all assets")
     @Test
     void ShouldSetAveragePriceToZeroWhenSellingAllAssets() {
-        Holding holding = aHolding()
-                .withQuantity(new BigDecimal("5"))
-                .build();
+        Holding holding = aHolding().withQuantity(new BigDecimal("5")).build();
 
-        Transaction transaction = aSell()
-                .withQuantity(new BigDecimal("5"))
-                .build();
+        Transaction transaction = aSell().withQuantity(new BigDecimal("5")).build();
 
         holding.applyTransaction(transaction);
 

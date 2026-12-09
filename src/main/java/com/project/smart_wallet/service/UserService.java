@@ -17,22 +17,19 @@ public class UserService {
     private final UserRepository userRepository;
 
     public User getAuthenticatedUser() {
-        Authentication authentication = SecurityContextHolder
-                .getContext()
-                .getAuthentication();
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
         if (authentication == null) {
             throw new RuntimeException();
         }
 
-        return userRepository.findByEmail(authentication.getName())
+        return userRepository
+                .findByEmail(authentication.getName())
                 .orElseThrow(() -> new NotFoundException("Usuário não encontrado"));
     }
 
     public Long getAuthenticatedUserId() {
-        Authentication authentication = SecurityContextHolder
-                .getContext()
-                .getAuthentication();
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
         if (authentication == null || !(authentication.getPrincipal() instanceof CustomUser user)) {
             throw new AuthenticationCredentialsNotFoundException("Usuário não autenticado");

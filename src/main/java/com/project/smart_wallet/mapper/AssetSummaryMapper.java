@@ -10,11 +10,6 @@ public final class AssetSummaryMapper {
 
     public static AssetSummaryResponse toResponse(Asset entity) {
         return new AssetSummaryResponse(
-                entity.getId(),
-                entity.getName(),
-                entity.getSymbol(),
-                entity.getAssetType(),
-                entity.getLogoUrl()
-        );
+                entity.getId(), entity.getName(), entity.getSymbol(), entity.getAssetType(), entity.getLogoUrl());
     }
 }

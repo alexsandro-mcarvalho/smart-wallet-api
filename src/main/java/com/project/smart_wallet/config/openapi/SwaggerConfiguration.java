@@ -10,10 +10,10 @@ public class SwaggerConfiguration {
 
     @Bean
     public OpenAPI customOpenAPI() {
-        return new OpenAPI().info(new Info()
-                .title("Smart wallet")
-                .version("1.0.0")
-                .description("API for managing transactions in the Smart wallet")
-        );
+        return new OpenAPI()
+                .info(new Info()
+                        .title("Smart wallet")
+                        .version("1.0.0")
+                        .description("API for managing transactions in the Smart wallet"));
     }
 }

@@ -9,5 +9,4 @@ public record PaginatedResponse<T>(
         Long totalItems,
         Integer totalPages,
         Boolean hasNext,
-        Boolean hasPrevious
-) {}
+        Boolean hasPrevious) {}

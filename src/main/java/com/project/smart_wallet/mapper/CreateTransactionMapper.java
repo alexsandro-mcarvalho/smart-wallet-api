@@ -13,13 +13,7 @@ public final class CreateTransactionMapper {
 
     public static Transaction toEntity(CreateTransactionRequest request, User user, Asset asset) {
         return new Transaction(
-                request.quantity(),
-                request.price(),
-                request.transactionAt(),
-                request.type(),
-                user,
-                asset
-        );
+                request.quantity(), request.price(), request.transactionAt(), request.type(), user, asset);
     }
 
     public static CreateTransactionResponse toResponse(Transaction entity) {
@@ -31,7 +25,6 @@ public final class CreateTransactionMapper {
                 entity.getPrice(),
                 entity.getUnitPrice(),
                 entity.getTransactionAt(),
-                entity.getCreatedAt()
-        );
+                entity.getCreatedAt());
     }
 }

@@ -7,6 +7,8 @@ import com.project.smart_wallet.exception.ConflictException;
 import com.project.smart_wallet.exception.NotFoundException;
 import com.project.smart_wallet.exception.PreconditionFailedException;
 import jakarta.servlet.http.HttpServletRequest;
+import java.time.Instant;
+import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -14,9 +16,6 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
-
-import java.time.Instant;
-import java.util.List;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -34,8 +33,7 @@ public class GlobalExceptionHandler {
                 HttpStatus.BAD_REQUEST.value(),
                 "Dados enviados são inválidos",
                 errors,
-                request.getRequestURI()
-        );
+                request.getRequestURI());
     }
 
     @ExceptionHandler(NoResourceFoundException.class)
@@ -43,12 +41,7 @@ public class GlobalExceptionHandler {
     public ErrorResponse handleNoResourceFound(NoResourceFoundException ex, HttpServletRequest request) {
 
         return new ErrorResponse(
-                Instant.now(),
-                HttpStatus.NOT_FOUND.value(),
-                "Endpoint não existe",
-                List.of(),
-                request.getRequestURI()
-        );
+                Instant.now(), HttpStatus.NOT_FOUND.value(), "Endpoint não existe", List.of(), request.getRequestURI());
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
@@ -60,33 +53,21 @@ public class GlobalExceptionHandler {
                 HttpStatus.BAD_REQUEST.value(),
                 "JSON inválido ou campo com formato incorreto",
                 List.of(),
-                request.getRequestURI()
-        );
+                request.getRequestURI());
     }
-
 
     @ExceptionHandler(NotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public ErrorResponse handleNotFound(NotFoundException ex, HttpServletRequest request) {
         return new ErrorResponse(
-                Instant.now(),
-                HttpStatus.NOT_FOUND.value(),
-                ex.getMessage(),
-                List.of(),
-                request.getRequestURI()
-        );
+                Instant.now(), HttpStatus.NOT_FOUND.value(), ex.getMessage(), List.of(), request.getRequestURI());
     }
 
     @ExceptionHandler(ConflictException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
     public ErrorResponse handleConflict(ConflictException ex, HttpServletRequest request) {
         return new ErrorResponse(
-                Instant.now(),
-                HttpStatus.CONFLICT.value(),
-                ex.getMessage(),
-                List.of(),
-                request.getRequestURI()
-        );
+                Instant.now(), HttpStatus.CONFLICT.value(), ex.getMessage(), List.of(), request.getRequestURI());
     }
 
     @ExceptionHandler(BusinessException.class)
@@ -97,8 +78,7 @@ public class GlobalExceptionHandler {
                 HttpStatus.UNPROCESSABLE_CONTENT.value(),
                 ex.getMessage(),
                 List.of(),
-                request.getRequestURI()
-        );
+                request.getRequestURI());
     }
 
     @ExceptionHandler(PreconditionFailedException.class)
@@ -109,7 +89,6 @@ public class GlobalExceptionHandler {
                 HttpStatus.PRECONDITION_FAILED.value(),
                 ex.getMessage(),
                 List.of(),
-                request.getRequestURI()
-        );
+                request.getRequestURI());
     }
 }

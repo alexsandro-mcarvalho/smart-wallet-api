@@ -2,11 +2,10 @@ package com.project.smart_wallet.scheduler;
 
 import com.project.smart_wallet.domain.AssetType;
 import com.project.smart_wallet.service.AssetPriceService;
+import java.util.concurrent.TimeUnit;
 import lombok.RequiredArgsConstructor;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
-
-import java.util.concurrent.TimeUnit;
 
 @Component
 @RequiredArgsConstructor
@@ -23,5 +22,4 @@ public class AssetPriceScheduler {
     public void refreshStockPrices() {
         assetPriceService.refreshPrices(AssetType.STOCK);
     }
-
 }

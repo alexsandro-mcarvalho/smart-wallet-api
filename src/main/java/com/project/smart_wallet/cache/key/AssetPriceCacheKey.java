@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class AssetPriceCacheKey {
 
-    private final static String PREFIX = "asset-price";
+    private static final String PREFIX = "asset-price";
 
     public static String buildKey(String externalId, AssetType assetType) {
         return PREFIX + ":" + assetType.name() + ":" + externalId.toLowerCase();

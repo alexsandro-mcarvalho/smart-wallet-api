@@ -1,12 +1,11 @@
 package com.project.smart_wallet.testDataBuilder.dto;
 
+import static com.project.smart_wallet.domain.AssetType.CRYPTO_CURRENCY;
+
 import com.project.smart_wallet.domain.AssetType;
 import com.project.smart_wallet.domain.InterestRatePeriod;
 import com.project.smart_wallet.dto.request.CreateAssetRequest;
-
 import java.math.BigDecimal;
-
-import static com.project.smart_wallet.domain.AssetType.CRYPTO_CURRENCY;
 
 public class CreateAssetRequestBuilder {
 
@@ -17,7 +16,7 @@ public class CreateAssetRequestBuilder {
     private BigDecimal interestRate = null;
     private InterestRatePeriod interestRatePeriod = null;
 
-    private CreateAssetRequestBuilder () {}
+    private CreateAssetRequestBuilder() {}
 
     public static CreateAssetRequestBuilder aCreateAssetRequest() {
         return new CreateAssetRequestBuilder();
@@ -54,13 +53,6 @@ public class CreateAssetRequestBuilder {
     }
 
     public CreateAssetRequest build() {
-        return new CreateAssetRequest(
-                name,
-                assetType,
-                symbol,
-                logoUrl,
-                interestRate,
-                interestRatePeriod
-        );
+        return new CreateAssetRequest(name, assetType, symbol, logoUrl, interestRate, interestRatePeriod);
     }
 }

@@ -1,5 +1,10 @@
 package com.project.smart_wallet.service;
 
+import static com.project.smart_wallet.cache.key.AssetPriceCacheKey.buildKey;
+import static java.util.concurrent.StructuredTaskScope.Joiner;
+import static java.util.concurrent.StructuredTaskScope.Subtask;
+import static java.util.concurrent.StructuredTaskScope.Subtask.State.SUCCESS;
+
 import com.project.smart_wallet.cache.AssetPriceCache;
 import com.project.smart_wallet.cache.dto.AssetPriceCacheEntry;
 import com.project.smart_wallet.client.AssetPriceProvider;
@@ -9,10 +14,6 @@ import com.project.smart_wallet.domain.Asset;
 import com.project.smart_wallet.domain.AssetType;
 import com.project.smart_wallet.repository.AssetRepository;
 import com.project.smart_wallet.utils.BatchUtils;
-import lombok.RequiredArgsConstructor;
-import org.springframework.data.redis.core.RedisTemplate;
-import org.springframework.stereotype.Service;
-
 import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Instant;
@@ -22,11 +23,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.StructuredTaskScope;
 import java.util.stream.Collectors;
-
-import static com.project.smart_wallet.cache.key.AssetPriceCacheKey.buildKey;
-import static java.util.concurrent.StructuredTaskScope.Joiner;
-import static java.util.concurrent.StructuredTaskScope.Subtask;
-import static java.util.concurrent.StructuredTaskScope.Subtask.State.SUCCESS;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
@@ -42,36 +40,29 @@ public class AssetPriceService {
 
     public void refreshPrices(AssetType assetType) {
         List<Asset> assets = assetRepository.findAllByAssetType(assetType);
-        if (assets.isEmpty()) { return; }
+        if (assets.isEmpty()) {
+            return;
+        }
 
-        List<AssetPriceLookUp> assetPriceLookUps = assets.stream()
-                .map(AssetPriceLookupMapper::toResponse)
-                .toList();
+        List<AssetPriceLookUp> assetPriceLookUps =
+                assets.stream().map(AssetPriceLookupMapper::toResponse).toList();
 
         Map<String, BigDecimal> assetsPrices = getAssetsPrice(assetPriceLookUps, assetType);
         Instant updatedAt = Instant.now(clock);
 
-        Map<String, AssetPriceCacheEntry> cacheValues =  assetsPrices.entrySet().stream()
+        Map<String, AssetPriceCacheEntry> cacheValues = assetsPrices.entrySet().stream()
                 .collect(Collectors.toMap(
                         entry -> buildKey(entry.getKey(), assetType),
-                        entry -> new AssetPriceCacheEntry(
-                                entry.getKey(),
-                                entry.getValue(),
-                                updatedAt
-                        )
-                ));
+                        entry -> new AssetPriceCacheEntry(entry.getKey(), entry.getValue(), updatedAt)));
 
         assetPriceCache.saveAll(cacheValues);
     }
 
-
-    private Map<String, BigDecimal> getAssetsPrice(List<AssetPriceLookUp> assetPriceLookUps, AssetType assetType)  {
+    private Map<String, BigDecimal> getAssetsPrice(List<AssetPriceLookUp> assetPriceLookUps, AssetType assetType) {
         AssetPriceProvider provider = getProvider(assetType);
 
-        List<List<AssetPriceLookUp>> assetsBatches = BatchUtils.partition(
-                assetPriceLookUps,
-                provider.getQuantityPerRequest()
-        );
+        List<List<AssetPriceLookUp>> assetsBatches =
+                BatchUtils.partition(assetPriceLookUps, provider.getQuantityPerRequest());
 
         try (var scope = StructuredTaskScope.open(Joiner.awaitAll())) {
 
@@ -98,7 +89,6 @@ public class AssetPriceService {
                 throw new RuntimeException();
             }
         }
-
     }
 
     private AssetPriceProvider getProvider(AssetType assetType) {
@@ -107,5 +97,4 @@ public class AssetPriceService {
                 .findFirst()
                 .orElseThrow(() -> new RuntimeException("Nenhuma provider encontrado"));
     }
-
 }

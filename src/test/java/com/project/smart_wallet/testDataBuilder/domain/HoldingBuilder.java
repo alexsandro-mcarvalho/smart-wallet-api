@@ -3,7 +3,6 @@ package com.project.smart_wallet.testDataBuilder.domain;
 import com.project.smart_wallet.domain.Asset;
 import com.project.smart_wallet.domain.Holding;
 import com.project.smart_wallet.domain.User;
-
 import java.math.BigDecimal;
 
 public class HoldingBuilder {

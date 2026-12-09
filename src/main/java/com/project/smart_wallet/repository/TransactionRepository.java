@@ -3,15 +3,14 @@ package com.project.smart_wallet.repository;
 import com.project.smart_wallet.domain.Transaction;
 import com.project.smart_wallet.domain.User;
 import com.project.smart_wallet.dto.AssetPosition;
+import java.math.BigDecimal;
+import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
-
-import java.math.BigDecimal;
-import java.util.List;
 
 public interface TransactionRepository extends JpaRepository<Transaction, Long> {
 
@@ -79,8 +78,5 @@ public interface TransactionRepository extends JpaRepository<Transaction, Long> 
                 OR LOWER(t.asset.symbol) LIKE CONCAT('%', LOWER(TRIM(:query)), '%')
             )
     """)
-    Page<Transaction> searchByUserAndAsset(
-            @Param("user") User user, Pageable pageable,
-            @Param("query") String query
-    );
+    Page<Transaction> searchByUserAndAsset(@Param("user") User user, Pageable pageable, @Param("query") String query);
 }

@@ -16,8 +16,7 @@ public final class CreateAssetMapper {
                 symbol,
                 request.logoUrl(),
                 request.interestRate(),
-                request.interestRatePeriod()
-        );
+                request.interestRatePeriod());
     }
 
     public static CreateAssetResponse toResponse(Asset entity) {
@@ -29,7 +28,6 @@ public final class CreateAssetMapper {
                 entity.getLogoUrl(),
                 entity.getInterestRate(),
                 entity.getInterestRatePeriod(),
-                entity.getCreatedAt()
-        );
+                entity.getCreatedAt());
     }
 }

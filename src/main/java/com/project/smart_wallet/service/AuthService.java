@@ -1,5 +1,8 @@
 package com.project.smart_wallet.service;
 
+import static com.project.smart_wallet.mapper.RegisterMapper.toResponse;
+import static com.project.smart_wallet.mapper.UserMapper.toResponse;
+
 import com.project.smart_wallet.domain.CustomUser;
 import com.project.smart_wallet.domain.User;
 import com.project.smart_wallet.dto.request.LoginRequest;
@@ -17,9 +20,6 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import static com.project.smart_wallet.mapper.RegisterMapper.toResponse;
-import static com.project.smart_wallet.mapper.UserMapper.toResponse;
-
 @Service
 @RequiredArgsConstructor
 public class AuthService {
@@ -31,8 +31,8 @@ public class AuthService {
     private final TokenService tokenService;
 
     public LoginResponse login(LoginRequest request) {
-        UsernamePasswordAuthenticationToken usernamePassword = new UsernamePasswordAuthenticationToken(request.email(),
-                request.password());
+        UsernamePasswordAuthenticationToken usernamePassword =
+                new UsernamePasswordAuthenticationToken(request.email(), request.password());
         Authentication auth = authenticationManager.authenticate(usernamePassword);
 
         if (auth.getPrincipal() == null) {

@@ -13,8 +13,7 @@ public interface WalletControlerOpenApi {
 
     @Operation(
             summary = "Get wallet balance",
-            description = "<p>Returns the authenticated user's wallet value, invested amount and profit or loss.</p>"
-    )
+            description = "<p>Returns the authenticated user's wallet value, invested amount and profit or loss.</p>")
     BalanceResponse getBalance();
 
     PaginatedResponse<HoldingResponse> getHoldings(@ParameterObject Pageable pageable, String query);

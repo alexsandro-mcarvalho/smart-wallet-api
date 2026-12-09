@@ -39,10 +39,12 @@ public class TransactionController implements TransactionControlerOpenApi {
     @Override
     @GetMapping
     public PaginatedResponse<TransactionResponse> listTransactions(
-            @PageableDefault(size = 3, sort = {"transactionAt"}, direction = Sort.Direction.DESC)
-            Pageable pageable,
-            @RequestParam(defaultValue = "") String query
-    ) {
+            @PageableDefault(
+                            size = 3,
+                            sort = {"transactionAt"},
+                            direction = Sort.Direction.DESC)
+                    Pageable pageable,
+            @RequestParam(defaultValue = "") String query) {
         return transactionService.listTransactions(pageable, query);
     }
 }

@@ -3,7 +3,6 @@ package com.project.smart_wallet.testDataBuilder.domain;
 import com.project.smart_wallet.domain.Asset;
 import com.project.smart_wallet.domain.AssetType;
 import com.project.smart_wallet.domain.InterestRatePeriod;
-
 import java.math.BigDecimal;
 
 public class AssetBuilder {
@@ -55,4 +54,3 @@ public class AssetBuilder {
         return new Asset(name, assetType, symbol, logoUrl, interestRate, interestRatePeriod);
     }
 }
-

@@ -1,5 +1,9 @@
 package com.project.smart_wallet.service;
 
+import static com.project.smart_wallet.mapper.CreateTransactionMapper.toEntity;
+import static com.project.smart_wallet.mapper.CreateTransactionMapper.toResponse;
+import static com.project.smart_wallet.mapper.PageMapper.toResponse;
+
 import com.project.smart_wallet.domain.Asset;
 import com.project.smart_wallet.domain.Holding;
 import com.project.smart_wallet.domain.Transaction;
@@ -13,17 +17,12 @@ import com.project.smart_wallet.mapper.TransactionMapper;
 import com.project.smart_wallet.repository.AssetRepository;
 import com.project.smart_wallet.repository.HoldingRepository;
 import com.project.smart_wallet.repository.TransactionRepository;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.Optional;
-
-import static com.project.smart_wallet.mapper.CreateTransactionMapper.toEntity;
-import static com.project.smart_wallet.mapper.CreateTransactionMapper.toResponse;
-import static com.project.smart_wallet.mapper.PageMapper.toResponse;
 
 @Service
 @RequiredArgsConstructor
@@ -40,7 +39,8 @@ public class TransactionService {
     @Transactional
     public CreateTransactionResponse createTransaction(CreateTransactionRequest request) {
         User user = userService.getAuthenticatedUser();
-        Asset asset = assetRepository.findById(request.assetId())
+        Asset asset = assetRepository
+                .findById(request.assetId())
                 .orElseThrow(() -> new NotFoundException("Asset não encontrado"));
 
         Transaction transaction = toEntity(request, user, asset);
@@ -53,21 +53,19 @@ public class TransactionService {
     }
 
     private Holding applyTransactionToHolding(Transaction transaction) {
-        Optional<Holding> walletHolding = holdingRepository.findByUserAndAsset(
-                transaction.getUser(), transaction.getAsset()
-        );
+        Optional<Holding> walletHolding =
+                holdingRepository.findByUserAndAsset(transaction.getUser(), transaction.getAsset());
 
-        return walletHolding.map(holding -> holding.applyTransaction(transaction))
+        return walletHolding
+                .map(holding -> holding.applyTransaction(transaction))
                 .orElseGet(() -> new Holding(transaction));
     }
 
     public PaginatedResponse<TransactionResponse> listTransactions(Pageable pageable, String query) {
         User user = userService.getAuthenticatedUser();
-        Page<TransactionResponse> paginatedTransactions = transactionRepository.searchByUserAndAsset(
-                user,
-                pageable,
-                query
-        ).map(TransactionMapper::toResponse);
+        Page<TransactionResponse> paginatedTransactions = transactionRepository
+                .searchByUserAndAsset(user, pageable, query)
+                .map(TransactionMapper::toResponse);
 
         return toResponse(paginatedTransactions);
     }

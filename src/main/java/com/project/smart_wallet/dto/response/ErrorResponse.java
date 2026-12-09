@@ -4,9 +4,4 @@ import java.time.Instant;
 import java.util.List;
 
 public record ErrorResponse(
-        Instant timestamp,
-        int status,
-        String message,
-        List<FieldErrorResponse> errors,
-        String path) {
-}
+        Instant timestamp, int status, String message, List<FieldErrorResponse> errors, String path) {}

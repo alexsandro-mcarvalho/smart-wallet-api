@@ -2,7 +2,6 @@ package com.project.smart_wallet.testDataBuilder.dto;
 
 import com.project.smart_wallet.domain.TransactionType;
 import com.project.smart_wallet.dto.request.CreateTransactionRequest;
-
 import java.math.BigDecimal;
 import java.time.Instant;
 
@@ -51,4 +50,3 @@ public class CreateTransactionRequestBuilder {
         return new CreateTransactionRequest(assetId, quantity, price, transactionAt, type);
     }
 }
-

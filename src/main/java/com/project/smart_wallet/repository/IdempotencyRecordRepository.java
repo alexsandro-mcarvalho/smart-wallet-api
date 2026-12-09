@@ -1,14 +1,13 @@
 package com.project.smart_wallet.repository;
 
 import com.project.smart_wallet.domain.IdempotencyRecord;
+import java.time.Instant;
+import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.time.Instant;
-import java.util.Optional;
 
 public interface IdempotencyRecordRepository extends JpaRepository<IdempotencyRecord, Long> {
 
@@ -21,11 +20,11 @@ public interface IdempotencyRecordRepository extends JpaRepository<IdempotencyRe
                 (:idempotencyKey, :payloadHash, :expiresAt, 'PROCESSING', :user_id)
             ON CONFLICT (idempotency_key, user_id) DO NOTHING
             """, nativeQuery = true)
-    int saveIfAbsent(@Param("idempotencyKey") String idempotencyKey,
-                     @Param("payloadHash") String payloadHash,
-                     @Param("expiresAt") Instant expiresAt,
-                     @Param("user_id") Long userId
-    );
+    int saveIfAbsent(
+            @Param("idempotencyKey") String idempotencyKey,
+            @Param("payloadHash") String payloadHash,
+            @Param("expiresAt") Instant expiresAt,
+            @Param("user_id") Long userId);
 
     Optional<IdempotencyRecord> findByIdempotencyKeyAndUserId(String idempotencyKey, Long userId);
 

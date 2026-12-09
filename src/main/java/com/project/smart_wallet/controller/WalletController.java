@@ -28,9 +28,7 @@ public class WalletController implements WalletControlerOpenApi {
     @Override
     @GetMapping("/holdings")
     public PaginatedResponse<HoldingResponse> getHoldings(
-            Pageable pageable,
-            @RequestParam(defaultValue = "") String query
-    ) {
+            Pageable pageable, @RequestParam(defaultValue = "") String query) {
         return walletService.getHoldings(pageable, query);
     }
 }

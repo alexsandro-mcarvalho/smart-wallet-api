@@ -13,19 +13,17 @@ public interface AuthControlerOpenApi {
 
     @Operation(
             summary = "Authenticate a user",
-            description = "<p>Validates the user's credentials, sets the access token in an <code>HttpOnly</code> cookie and returns the user details.</p>"
-    )
+            description =
+                    "<p>Validates the user's credentials, sets the access token in an <code>HttpOnly</code> cookie and returns the user details.</p>")
     ResponseEntity<UserResponse> login(LoginRequest request);
 
     @Operation(
             summary = "Register a user",
-            description = "<p>Creates a user account using the provided registration details.</p>"
-    )
+            description = "<p>Creates a user account using the provided registration details.</p>")
     RegisterResponse register(RegisterRequest request);
 
     @Operation(
             summary = "Logout a user",
-            description = "<p>Logs out the user by clearing the authentication token.</p>"
-    )
+            description = "<p>Logs out the user by clearing the authentication token.</p>")
     ResponseEntity<Void> logout();
 }

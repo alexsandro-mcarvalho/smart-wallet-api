@@ -12,15 +12,9 @@ import org.springframework.data.domain.Pageable;
 @Tag(name = "Assets", description = "Endpoints for managing assets")
 public interface AssetControlerOpenApi {
 
-    @Operation(
-            summary = "Create an asset",
-            description = "<p>Registers an asset with its name, symbol and type.</p>"
-    )
+    @Operation(summary = "Create an asset", description = "<p>Registers an asset with its name, symbol and type.</p>")
     CreateAssetResponse createAsset(CreateAssetRequest request);
 
-    @Operation(
-            summary = "List assets",
-            description = "<p>Returns registered assets with pagination and sorting.</p>"
-    )
+    @Operation(summary = "List assets", description = "<p>Returns registered assets with pagination and sorting.</p>")
     PaginatedResponse<AssetSummaryResponse> listAssets(@ParameterObject Pageable pageable, String query);
 }

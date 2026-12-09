@@ -1,5 +1,14 @@
 package com.project.smart_wallet.service;
 
+import static com.project.smart_wallet.testDataBuilder.dto.CreateAssetRequestBuilder.aCreateAssetRequest;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
 import com.project.smart_wallet.domain.Asset;
 import com.project.smart_wallet.dto.request.CreateAssetRequest;
 import com.project.smart_wallet.dto.response.CreateAssetResponse;
@@ -11,16 +20,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
-import static com.project.smart_wallet.testDataBuilder.dto.CreateAssetRequestBuilder.aCreateAssetRequest;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.Mockito.never;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
-
 
 @ExtendWith(MockitoExtension.class)
 class AssetServiceTest {
@@ -35,17 +34,14 @@ class AssetServiceTest {
     @DisplayName("Should create an asset when the assetRequest is valid")
     void shouldCreateAssetAnAsset() {
 
-        CreateAssetRequest request = aCreateAssetRequest()
-                .withSymbol("btc")
-                .build();
+        CreateAssetRequest request = aCreateAssetRequest().withSymbol("btc").build();
 
-        when(assetRepository.existsByNameAndSymbolAllIgnoringCase(anyString(), anyString())).thenReturn(false);
+        when(assetRepository.existsByNameAndSymbolAllIgnoringCase(anyString(), anyString()))
+                .thenReturn(false);
 
         CreateAssetResponse response = assetService.createAsset(request);
 
-        verify(assetRepository).existsByNameAndSymbolAllIgnoringCase(
-                anyString(), anyString()
-        );
+        verify(assetRepository).existsByNameAndSymbolAllIgnoringCase(anyString(), anyString());
         verify(assetRepository).save(any(Asset.class));
 
         assertEquals(request.symbol().toUpperCase(), response.symbol());
@@ -57,7 +53,8 @@ class AssetServiceTest {
 
         CreateAssetRequest request = aCreateAssetRequest().build();
 
-        when(assetRepository.existsByNameAndSymbolAllIgnoringCase(anyString(), anyString())).thenReturn(true);
+        when(assetRepository.existsByNameAndSymbolAllIgnoringCase(anyString(), anyString()))
+                .thenReturn(true);
 
         assertThrows(ConflictException.class, () -> assetService.createAsset(request));
 

@@ -1,20 +1,23 @@
 package com.project.smart_wallet.domain;
 
+import java.util.Collection;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
-
-import java.util.Collection;
-import java.util.List;
 
 @RequiredArgsConstructor
 public class CustomUser implements UserDetails {
 
     private final User user;
 
-    public Long getId() { return user.getId(); }
+    public Long getId() {
+        return user.getId();
+    }
 
-    public String getName() { return user.getUsername(); }
+    public String getName() {
+        return user.getUsername();
+    }
 
     @Override
     public String getUsername() {
@@ -51,4 +54,3 @@ public class CustomUser implements UserDetails {
         return UserDetails.super.isEnabled();
     }
 }
-

@@ -36,11 +36,7 @@ public class AssetController implements AssetControlerOpenApi {
     @Override
     @GetMapping
     public PaginatedResponse<AssetSummaryResponse> listAssets(
-            @PageableDefault(sort = {"name"})
-            Pageable pageable,
-            @RequestParam(defaultValue = "") String query
-    ) {
+            @PageableDefault(sort = {"name"}) Pageable pageable, @RequestParam(defaultValue = "") String query) {
         return assetService.listTransactions(pageable, query);
     }
-
 }

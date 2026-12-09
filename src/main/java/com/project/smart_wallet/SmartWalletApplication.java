@@ -10,8 +10,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 @SpringBootApplication
 public class SmartWalletApplication {
 
-	static void main(String[] args) {
-		SpringApplication.run(SmartWalletApplication.class, args);
-	}
-
+    static void main(String[] args) {
+        SpringApplication.run(SmartWalletApplication.class, args);
+    }
 }

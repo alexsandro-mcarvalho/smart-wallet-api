@@ -3,15 +3,14 @@ package com.project.smart_wallet.repository;
 import com.project.smart_wallet.domain.Asset;
 import com.project.smart_wallet.domain.Holding;
 import com.project.smart_wallet.domain.User;
+import java.util.List;
+import java.util.Optional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
-
-import java.util.List;
-import java.util.Optional;
 
 public interface HoldingRepository extends JpaRepository<Holding, Long> {
 
@@ -37,8 +36,5 @@ public interface HoldingRepository extends JpaRepository<Holding, Long> {
                 OR LOWER(h.asset.symbol) LIKE CONCAT('%', LOWER(TRIM(:query)), '%')
             )
     """)
-    Page<Holding> searchByUserAndAsset(
-            @Param("user") User user, Pageable pageable,
-            @Param("query") String query
-    );
+    Page<Holding> searchByUserAndAsset(@Param("user") User user, Pageable pageable, @Param("query") String query);
 }

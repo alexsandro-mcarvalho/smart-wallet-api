@@ -8,13 +8,12 @@ import com.project.smart_wallet.exception.PreconditionFailedException;
 import com.project.smart_wallet.service.IdempotencyService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import java.lang.reflect.Method;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.MediaType;
 import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.servlet.HandlerInterceptor;
-
-import java.lang.reflect.Method;
 
 @Configuration
 @RequiredArgsConstructor
@@ -23,7 +22,8 @@ public class IdempotencyInterceptor implements HandlerInterceptor {
     private final IdempotencyService idempotencyService;
 
     @Override
-    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
+    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler)
+            throws Exception {
         if (handler instanceof HandlerMethod handlerMethod) {
 
             Method method = handlerMethod.getMethod();

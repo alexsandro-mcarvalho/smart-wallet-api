@@ -1,6 +1,5 @@
 package com.project.smart_wallet.handler;
 
-import com.project.smart_wallet.annotation.Idempotent;
 import com.project.smart_wallet.service.IdempotencyService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -38,8 +37,7 @@ public class IdempotencyResponseAdvice implements ResponseBodyAdvice<Object> {
             MediaType selectedContentType,
             Class<? extends HttpMessageConverter<?>> selectedConverterType,
             ServerHttpRequest request,
-            ServerHttpResponse response
-    ) {
+            ServerHttpResponse response) {
         HttpServletRequest servletRequest = ((ServletServerHttpRequest) request).getServletRequest();
         HttpServletResponse servletResponse = ((ServletServerHttpResponse) response).getServletResponse();
 

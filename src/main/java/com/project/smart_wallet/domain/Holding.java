@@ -9,16 +9,15 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.time.Instant;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
-
-import java.math.BigDecimal;
-import java.math.RoundingMode;
-import java.time.Instant;
 
 @Entity
 @Table(name = "holdings")
@@ -61,12 +60,14 @@ public class Holding {
     }
 
     public Holding applyTransaction(Transaction transaction) {
-        if (transaction.getType() == TransactionType.SELL && transaction.getQuantity().compareTo(quantity) > 0) {
+        if (transaction.getType() == TransactionType.SELL
+                && transaction.getQuantity().compareTo(quantity) > 0) {
             throw new BusinessException("Saldo de ativo insuficiente");
         }
 
         updateAveragePrice(transaction);
-        quantity = transaction.getType() == TransactionType.SELL ? quantity.subtract(transaction.getQuantity())
+        quantity = transaction.getType() == TransactionType.SELL
+                ? quantity.subtract(transaction.getQuantity())
                 : quantity.add(transaction.getQuantity());
 
         return this;
@@ -84,7 +85,8 @@ public class Holding {
             averagePrice = currentAmount.add(transaction.getPrice()).divide(quantityUpdated, 8, RoundingMode.HALF_EVEN);
         }
 
-        if (transaction.getType() == TransactionType.SELL && transaction.getQuantity().compareTo(quantity) == 0) {
+        if (transaction.getType() == TransactionType.SELL
+                && transaction.getQuantity().compareTo(quantity) == 0) {
             averagePrice = BigDecimal.ZERO;
         }
     }

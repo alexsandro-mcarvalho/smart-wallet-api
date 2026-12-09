@@ -9,7 +9,4 @@ public record HoldingResponse(
         BigDecimal averagePrice,
         BigDecimal currentPrice,
         BigDecimal profit,
-        Instant updatedAt
-
-) {
-}
+        Instant updatedAt) {}

@@ -4,7 +4,6 @@ import com.project.smart_wallet.domain.Asset;
 import com.project.smart_wallet.domain.Transaction;
 import com.project.smart_wallet.domain.TransactionType;
 import com.project.smart_wallet.domain.User;
-
 import java.math.BigDecimal;
 import java.time.Instant;
 

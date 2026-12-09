@@ -1,5 +1,9 @@
 package com.project.smart_wallet.service;
 
+import static com.project.smart_wallet.mapper.CreateAssetMapper.toEntity;
+import static com.project.smart_wallet.mapper.CreateAssetMapper.toResponse;
+import static com.project.smart_wallet.mapper.PageMapper.toResponse;
+
 import com.project.smart_wallet.domain.Asset;
 import com.project.smart_wallet.dto.request.CreateAssetRequest;
 import com.project.smart_wallet.dto.response.AssetSummaryResponse;
@@ -12,11 +16,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-
-import static com.project.smart_wallet.mapper.CreateAssetMapper.toEntity;
-import static com.project.smart_wallet.mapper.CreateAssetMapper.toResponse;
-import static com.project.smart_wallet.mapper.PageMapper.toResponse;
-
 
 @Service
 @RequiredArgsConstructor
@@ -39,10 +38,9 @@ public class AssetService {
     }
 
     public PaginatedResponse<AssetSummaryResponse> listTransactions(Pageable pageable, String query) {
-        Page<AssetSummaryResponse> paginatedAssets = assetRepository.searchByNameOrSymbol(pageable, query)
-                .map(AssetSummaryMapper::toResponse);
+        Page<AssetSummaryResponse> paginatedAssets =
+                assetRepository.searchByNameOrSymbol(pageable, query).map(AssetSummaryMapper::toResponse);
 
         return toResponse(paginatedAssets);
     }
-
 }
