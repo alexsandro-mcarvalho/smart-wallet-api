@@ -22,7 +22,18 @@ The project follows a layered architecture. The base package is
 Database migrations are located in `src/main/resources/db/migration/`.
 Tests are located in `src/test/java/com/project/smart_wallet/`.
 
-### Commits conventions
+## Code formatting
+The project uses Spotless to enforce code formatting rules and follows the Palantir Java Format conventions.
+After modifying Java code follow this steps:
+
+- Run ./mvnw spotless:check to check for formatting violations.
+- If violations are detected, run ./mvnw spotless:apply
+- Then rerun ./mvnw spotless:check.
+
+## Commit conventions
 - Reference `docs/commits.md` for detailed commits conventions.
+
+## Test conventions
+- Reference `docs/tests.md` for detailed test conventions.
 
 
