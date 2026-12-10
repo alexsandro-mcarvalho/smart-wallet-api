@@ -4,7 +4,7 @@ Follow the Conventional Commits specification when writing commit messages.
 
 ## Format
 
-<type>(<optional-scope>): <description>
+`<type>(<optional-scope>): <description>`
 
 ## Rules
 
