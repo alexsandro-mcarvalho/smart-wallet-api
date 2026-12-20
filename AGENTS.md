@@ -31,9 +31,9 @@ After modifying Java code follow this steps:
 - Then rerun ./mvnw spotless:check.
 
 ## Commit conventions
-- Reference `docs/commits.md` for detailed commits conventions.
+- Reference `[Testing guidelines](docs/testing-guidelines.md)` for detailed commits conventions.
 
 ## Test conventions
-- Reference `docs/tests.md` for detailed test conventions.
+- Reference `[Commit guidelines](docs/commit-guidelines.md)` for detailed test conventions.
 
 
