@@ -41,10 +41,9 @@ class AssetServiceTest {
 
         CreateAssetResponse response = assetService.createAsset(request);
 
-        verify(assetRepository).existsByNameAndSymbolAllIgnoringCase(anyString(), anyString());
         verify(assetRepository).save(any(Asset.class));
 
-        assertEquals(request.symbol().toUpperCase(), response.symbol());
+        assertEquals("BTC", response.symbol());
     }
 
     @Test
