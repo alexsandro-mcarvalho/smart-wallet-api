@@ -36,9 +36,8 @@ public class WalletService {
     private final AssetPriceCache assetPriceCache;
 
     public BalanceResponse getBalance() {
-        User user = userService.getAuthenticatedUser();
 
-        List<Holding> holdings = holdingRepository.findAllByUserId(user.getId());
+        List<Holding> holdings = holdingRepository.findAllByUserId(userService.getAuthenticatedUserId());
         Map<String, AssetPriceCacheEntry> assetPriceCacheEntries = getAssetPriceCacheEntry(holdings);
 
         BigDecimal totalCurrentValue = BigDecimal.ZERO;
