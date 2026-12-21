@@ -16,6 +16,7 @@ When creating or modifying tests, follow these rules:
 - Avoid tests that merely repeat the implementation without validating observable behavior.
 - When arrange data objects like DTOs or entities, use the builder pattern if the builder does not exist yet create it in testDataBuilder folder
 follow the pattern classNameBuilder example CreateAssetRequestBuilder, avoiding direct instantiation with constructors.
+- When use Builder pattern, declare de properties relevant to the test even if they are the default values, to make the test more readable and explicit.
 
 ## Key Annotations
 

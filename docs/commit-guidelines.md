@@ -14,7 +14,7 @@ Follow the Conventional Commits specification when writing commit messages.
   (e.g., adiciona, corrige, implementa, remove, atualiza).
 - Use lowercase characters in commit descriptions, except when referencing class names or filenames that contain
 uppercase letters.- Keep descriptions concise, clear, and meaningful.
-- Use a scope only when it provides useful context.
+-  Only use a scope when it provides meaningful context that cannot be inferred from the commit description. Otherwise, omit it.
 - Keep commit types and scopes in English.
 - Avoid combining unrelated changes into the same commit.
 
