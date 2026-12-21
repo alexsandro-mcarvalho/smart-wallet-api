@@ -1,27 +1,28 @@
 package com.project.smart_wallet.client;
 
-import static com.project.smart_wallet.client.mapper.CoingeckoMapper.toAssetResponse;
-
 import com.project.smart_wallet.client.dto.AssetPriceLookUp;
 import com.project.smart_wallet.domain.AssetType;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.stereotype.Component;
+import org.springframework.web.client.RestClient;
+
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.core.ParameterizedTypeReference;
-import org.springframework.stereotype.Component;
-import org.springframework.web.reactive.function.client.WebClient;
+
+import static com.project.smart_wallet.client.mapper.CoingeckoMapper.toAssetResponse;
 
 @Component
 public class CoingeckoCryptoClient implements AssetPriceProvider {
 
     private static final String CURRENCY = "brl";
 
-    private final WebClient webClient;
+    private final RestClient restClient;
 
-    public CoingeckoCryptoClient(@Qualifier("coingeckoWebClient") WebClient webClient) {
-        this.webClient = webClient;
+    public CoingeckoCryptoClient(@Qualifier("coingeckoRestClient") RestClient restClient) {
+        this.restClient = restClient;
     }
 
     @Override
@@ -39,7 +40,7 @@ public class CoingeckoCryptoClient implements AssetPriceProvider {
 
         String ids = assets.stream().map(AssetPriceLookUp::assetName).collect(Collectors.joining(","));
 
-        return webClient
+        Map<String, Map<String, BigDecimal>> response = restClient
                 .get()
                 .uri(uriBuilder -> uriBuilder
                         .path("/simple/price")
@@ -47,8 +48,8 @@ public class CoingeckoCryptoClient implements AssetPriceProvider {
                         .queryParam("vs_currencies", CURRENCY)
                         .build())
                 .retrieve()
-                .bodyToMono(new ParameterizedTypeReference<Map<String, Map<String, BigDecimal>>>() {})
-                .map(response -> toAssetResponse(response, CURRENCY))
-                .block();
+                .body(new ParameterizedTypeReference<>() {});
+
+        return toAssetResponse(response, CURRENCY);
     }
 }
