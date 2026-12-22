@@ -1,18 +1,17 @@
 package com.project.smart_wallet.client;
 
+import static com.project.smart_wallet.client.mapper.BrapiStockMapper.toAssetResponse;
+
 import com.project.smart_wallet.client.dto.AssetPriceLookUp;
 import com.project.smart_wallet.client.dto.brapi.BrapiStockResponse;
 import com.project.smart_wallet.domain.AssetType;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.stereotype.Component;
-import org.springframework.web.client.RestClient;
-
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
-
-import static com.project.smart_wallet.client.mapper.BrapiStockMapper.toAssetResponse;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Component;
+import org.springframework.web.client.RestClient;
 
 @Component
 public class BrapiStockClient implements AssetPriceProvider {
