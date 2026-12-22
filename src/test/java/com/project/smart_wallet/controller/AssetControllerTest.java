@@ -50,14 +50,15 @@ class AssetControllerTest {
         mockMvc.perform(post("/api/v1/assets")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {
-                                    "name": "bitcoin",
-                                    "assetType": "CRYPTO_CURRENCY",
-                                    "symbol": "BTC",
-                                    "logoUrl": "https://example.com/btc.png"
-                                }
-                                """))
+                            {
+                                "name": "bitcoin",
+                                "assetType": "CRYPTO_CURRENCY",
+                                "symbol": "BTC",
+                                "logoUrl": "https://example.com/btc.png"
+                            }
+                            """))
                 .andExpect(status().isCreated())
+                .andExpect(content().contentType(MediaType.APPLICATION_JSON))
                 .andExpect(jsonPath("$.id").value(response.id()))
                 .andExpect(jsonPath("$.name").value(response.name()))
                 .andExpect(jsonPath("$.assetType").value(response.assetType().name()))
@@ -91,24 +92,24 @@ class AssetControllerTest {
         mockMvc.perform(get("/api/v1/assets").queryParam("query", "bitcoin"))
                 .andExpect(status().isOk())
                 .andExpect(content().json("""
-                        {
-                            "data": [
-                                {
-                                    "id": 1,
-                                    "name": "bitcoin",
-                                    "symbol": "BTC",
-                                    "assetType": "CRYPTO_CURRENCY",
-                                    "logoUrl": "https://example.com/btc.png"
-                                }
-                            ],
-                            "currentPage": 0,
-                            "pageSize": 10,
-                            "totalItems": 1,
-                            "totalPages": 1,
-                            "hasNext": false,
-                            "hasPrevious": false
-                        }
-                        """));
+                    {
+                        "data": [
+                            {
+                                "id": 1,
+                                "name": "bitcoin",
+                                "symbol": "BTC",
+                                "assetType": "CRYPTO_CURRENCY",
+                                "logoUrl": "https://example.com/btc.png"
+                            }
+                        ],
+                        "currentPage": 0,
+                        "pageSize": 10,
+                        "totalItems": 1,
+                        "totalPages": 1,
+                        "hasNext": false,
+                        "hasPrevious": false
+                    }
+                    """));
         verify(assetService).listTransactions(pageable, "bitcoin");
     }
 
@@ -128,24 +129,24 @@ class AssetControllerTest {
         mockMvc.perform(get("/api/v1/assets"))
                 .andExpect(status().isOk())
                 .andExpect(content().json("""
-                        {
-                            "data": [
-                                {
-                                    "id": 1,
-                                    "name": "ethereum",
-                                    "symbol": "ETH",
-                                    "assetType": "CRYPTO_CURRENCY",
-                                    "logoUrl": "https://example.com/eth.png"
-                                }
-                            ],
-                            "currentPage": 0,
-                            "pageSize": 10,
-                            "totalItems": 2,
-                            "totalPages": 1,
-                            "hasNext": false,
-                            "hasPrevious": false
-                        }
-                        """));
+                    {
+                        "data": [
+                            {
+                                "id": 1,
+                                "name": "ethereum",
+                                "symbol": "ETH",
+                                "assetType": "CRYPTO_CURRENCY",
+                                "logoUrl": "https://example.com/eth.png"
+                            }
+                        ],
+                        "currentPage": 0,
+                        "pageSize": 10,
+                        "totalItems": 2,
+                        "totalPages": 1,
+                        "hasNext": false,
+                        "hasPrevious": false
+                    }
+                    """));
 
         verify(assetService).listTransactions(pageable, "");
     }

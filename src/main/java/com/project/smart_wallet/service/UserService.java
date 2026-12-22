@@ -2,7 +2,6 @@ package com.project.smart_wallet.service;
 
 import com.project.smart_wallet.domain.CustomUser;
 import com.project.smart_wallet.domain.User;
-import com.project.smart_wallet.exception.NotFoundException;
 import com.project.smart_wallet.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationCredentialsNotFoundException;
@@ -19,22 +18,20 @@ public class UserService {
     public User getAuthenticatedUser() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
-        if (authentication == null) {
-            throw new RuntimeException();
+        if (authentication == null || !(authentication.getPrincipal() instanceof CustomUser customUser)) {
+            throw new AuthenticationCredentialsNotFoundException("Usuário não autenticado");
         }
 
-        return userRepository
-                .findByEmail(authentication.getName())
-                .orElseThrow(() -> new NotFoundException("Usuário não encontrado"));
+        return customUser.getUser();
     }
 
     public Long getAuthenticatedUserId() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
-        if (authentication == null || !(authentication.getPrincipal() instanceof CustomUser user)) {
+        if (authentication == null || !(authentication.getPrincipal() instanceof CustomUser customUser)) {
             throw new AuthenticationCredentialsNotFoundException("Usuário não autenticado");
         }
 
-        return user.getId();
+        return customUser.getId();
     }
 }

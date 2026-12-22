@@ -1,8 +1,5 @@
 package com.project.smart_wallet.service;
 
-import static com.project.smart_wallet.mapper.RegisterMapper.toResponse;
-import static com.project.smart_wallet.mapper.UserMapper.toResponse;
-
 import com.project.smart_wallet.domain.CustomUser;
 import com.project.smart_wallet.domain.User;
 import com.project.smart_wallet.dto.request.LoginRequest;
@@ -11,6 +8,8 @@ import com.project.smart_wallet.dto.response.LoginResponse;
 import com.project.smart_wallet.dto.response.RegisterResponse;
 import com.project.smart_wallet.dto.response.TokenResponse;
 import com.project.smart_wallet.exception.ConflictException;
+import com.project.smart_wallet.mapper.RegisterMapper;
+import com.project.smart_wallet.mapper.UserMapper;
 import com.project.smart_wallet.repository.UserRepository;
 import com.project.smart_wallet.service.security.TokenService;
 import lombok.RequiredArgsConstructor;
@@ -35,14 +34,13 @@ public class AuthService {
                 new UsernamePasswordAuthenticationToken(request.email(), request.password());
         Authentication auth = authenticationManager.authenticate(usernamePassword);
 
-        if (auth.getPrincipal() == null) {
-            throw new RuntimeException();
+        if (!(auth.getPrincipal() instanceof CustomUser customUser)) {
+            throw new IllegalStateException("Authentication principal deve ser uma instância de CustomUser");
         }
 
-        CustomUser user = (CustomUser) auth.getPrincipal();
-        TokenResponse token = tokenService.generateToken(user);
+        TokenResponse token = tokenService.generateToken(customUser);
 
-        return new LoginResponse(toResponse(user), token);
+        return new LoginResponse(UserMapper.toResponse(customUser.getUser()), token);
     }
 
     public RegisterResponse register(RegisterRequest request) {
@@ -55,6 +53,6 @@ public class AuthService {
         User user = new User(request.username(), request.email(), encryptedPassword);
         userRepository.save(user);
 
-        return toResponse(user);
+        return RegisterMapper.toResponse(user);
     }
 }
